@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Portofolio Sehputra</title>
+
+<!-- Font Awesome untuk ikon -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+  :root{
+    --bg1:#07030a;
+    --bg2:#160925;
+    --accent1:#8a2be2;
+    --accent2:#00e5ff;
+    --card-bg: rgba(255,255,255,0.06);
+    --glass: rgba(255,255,255,0.04);
+    --text: #eef6ff;
+  }
+
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family: Inter, system-ui, Arial, sans-serif;
+    color:var(--text);
+    background: linear-gradient(180deg,var(--bg1),var(--bg2));
+    min-height:100vh;
+    overflow-x:hidden;
+  }
+
+  /* STARFIELD canvas full screen behind content */
+  #starfield{position:fixed;inset:0;z-index:-2;display:block}
+  .bg-layer{position:fixed;inset:0;background:linear-gradient(135deg, rgba(138,43,226,0.05), rgba(0,229,255,0.04));z-index:-1;pointer-events:none}
+
+  /* NAVBAR */
+  nav{
+    width:100%;display:flex;justify-content:space-between;align-items:center;padding:12px 18px;
+    position:sticky;top:0;backdrop-filter: blur(6px);
+    background:linear-gradient(90deg, rgba(6,6,8,0.30), rgba(6,6,8,0.18));
+    z-index:60;
+  }
+  .brand{display:flex;align-items:center;gap:10px}
+  .brand img{width:46px;height:46px;border-radius:10px;object-fit:cover;border:2px solid rgba(255,255,255,0.12)}
+  .brand .title{font-weight:700}
+  .nav-links{display:flex;gap:8px;align-items:center}
+  .nav-links a{
+    color:var(--text);padding:8px 12px;border-radius:8px;text-decoration:none;font-weight:700;
+    background:var(--glass);transition:all .16s ease;
+  }
+  .nav-links a:hover{ transform:translateY(-4px); box-shadow: 0 10px 24px rgba(0,0,0,0.45); background:linear-gradient(90deg,var(--accent1),var(--accent2)); color:#061018 }
+
+  /* Hamburger (mobile) */
+  .hamburger{display:none;gap:8px;align-items:center;cursor:pointer}
+  .hamburger .bar{width:22px;height:2px;background:var(--text);border-radius:2px}
+
+  /* container */
+  .container{max-width:1100px;margin:18px auto;padding:18px}
+
+  /* HERO */
+  .hero{display:flex;gap:28px;align-items:flex-start;flex-wrap:wrap;padding:8px}
+  .profile {
+    width:320px;min-width:260px;background:var(--card-bg);border-radius:14px;padding:18px;text-align:center;
+    box-shadow: 0 8px 36px rgba(0,0,0,0.55);transition: transform .25s ease, box-shadow .25s;
+  }
+  .profile:hover{ transform:translateY(-8px); box-shadow: 0 20px 46px rgba(0,0,0,0.6) }
+  .profile img{
+    width:150px;height:150px;border-radius:50%;object-fit:cover;border:3px solid rgba(255,255,255,0.12);
+    box-shadow: 0 10px 30px rgba(138,43,226,0.12);display:block;margin:6px auto;
+  }
+  .name{font-size:1.4rem;font-weight:800;margin-top:8px}
+  .role{color:rgba(255,255,255,0.85);margin:6px 0 8px}
+
+  .bio{color:rgba(255,255,255,0.92);line-height:1.55;font-size:0.98rem;margin-top:10px}
+
+  .hero-actions{flex:1;min-width:280px}
+  .kicker{font-weight:700;color:var(--accent2);letter-spacing:0.6px}
+  h1{font-size:2.05rem;margin:8px 0}
+  .lead{color:rgba(255,255,255,0.9);max-width:740px}
+
+  .action-row{display:flex;gap:12px;margin-top:14px;flex-wrap:wrap}
+  .btn{
+    background:linear-gradient(90deg,var(--accent1),var(--accent2));color:#061018;padding:10px 14px;border-radius:10px;font-weight:800;text-decoration:none;
+    display:inline-flex;align-items:center;gap:10px;box-shadow: 0 8px 26px rgba(0,0,0,0.45);transition:transform .16s ease;
+  }
+  .btn.secondary{background:transparent;border:1px solid rgba(255,255,255,0.07);color:var(--text)}
+  .btn:hover{transform:translateY(-6px)}
+
+  /* grid for projects/skills */
+  .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:18px}
+  @media (max-width:920px){ .grid{grid-template-columns:1fr} }
+
+  .card{
+    background:var(--card-bg);border-radius:12px;padding:14px;box-shadow: 0 10px 28px rgba(0,0,0,0.45);
+    transition: transform .16s, box-shadow .16s;
+  }
+  .card h3{margin-bottom:8px}
+  .list{display:flex;flex-wrap:wrap;gap:10px}
+
+  .skill{
+    display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:10px;background:rgba(255,255,255,0.03);
+    font-weight:700;color:var(--text)
+  }
+  .skill i{font-size:1.2rem;color:var(--accent2)}
+
+  .projects-list{display:flex;flex-direction:column;gap:12px}
+  .proj-item{display:flex;justify-content:space-between;align-items:center;padding:10px;border-radius:10px;background:rgba(255,255,255,0.02)}
+  .proj-item .title{font-weight:800}
+  .proj-item .meta{color:rgba(255,255,255,0.7);font-size:0.95rem}
+
+  /* contact */
+  .contact-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:10px}
+  .contact-btn{padding:10px 12px;border-radius:10px;background:linear-gradient(90deg,var(--accent1),var(--accent2));color:#061018;font-weight:800;text-decoration:none;display:inline-flex;align-items:center;gap:10px}
+  .contact-btn.secondary{background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--text)}
+
+  /* footer */
+  footer{margin-top:26px;padding:18px;text-align:center;color:rgba(255,255,255,0.72);font-size:0.95rem}
+
+  /* reveal effect */
+  [data-reveal]{opacity:0;transform:translateY(18px);transition:opacity .8s ease,transform .8s ease}
+  [data-reveal].show{opacity:1;transform:translateY(0)}
+
+  /* audio control */
+  .audio-control{display:inline-flex;align-items:center;gap:10px;padding:8px 10px;border-radius:10px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.04);cursor:pointer}
+
+  /* mobile */
+  @media (max-width:720px){
+    .nav-links{display:none}
+    .hamburger{display:flex}
+    nav{padding:10px}
+    .hero{padding:10px}
+    .profile{width:100%}
+    .hero-actions{width:100%}
+  }
+
+</style>
+</head>
+<body>
+
+<canvas id="starfield"></canvas>
+<div class="bg-layer"></div>
+
+<nav>
+  <div class="brand">
+    <img src="https://i.postimg.cc/Pp1XvhwP/your-profile.jpg" alt="avatar">
+    <div>
+      <div class="title">Sehputra</div>
+      <div class="muted" style="font-size:0.84rem;color:rgba(255,255,255,0.75)">Web Dev • Game • Creator</div>
+    </div>
+  </div>
+
+  <div class="nav-links">
+    <a href="https://syehputra2-ui.github.io/toko-sayur-segar/" target="_blank"><i class="fas fa-store"></i> Toko Sayur</a>
+    <a href="https://syehputra2-ui.github.io/spceman2/" target="_blank"><i class="fas fa-gamepad"></i> Game</a>
+    <a href="https://syehputra2-ui.github.io/Belajar-Hiragana-KataKana-Seru/" target="_blank"><i class="fas fa-book"></i> Belajar</a>
+    <a href="#contact"><i class="fas fa-phone"></i> Kontak</a>
+  </div>
+
+  <div class="hamburger" id="hamburger" aria-label="menu" aria-expanded="false">
+    <div class="bar"></div><div class="bar"></div><div class="bar"></div>
+  </div>
+</nav>
+
+<!-- mobile overlay menu -->
+<div id="mobileMenu" style="position:fixed;inset:0;background:rgba(0,0,0,0.75);z-index:80;display:none;padding:40px 20px">
+  <div style="display:flex;flex-direction:column;gap:14px;max-width:320px;margin:0 auto">
+    <a href="https://syehputra2-ui.github.io/toko-sayur-segar/" target="_blank" style="color:var(--text);font-weight:800;text-decoration:none;padding:12px;background:var(--card-bg);border-radius:10px">🛒 Toko Sayur</a>
+    <a href="https://syehputra2-ui.github.io/spceman2/" target="_blank" style="color:var(--text);font-weight:800;text-decoration:none;padding:12px;background:var(--card-bg);border-radius:10px">🎮 Game</a>
+    <a href="https://syehputra2-ui.github.io/Belajar-Hiragana-KataKana-Seru/" target="_blank" style="color:var(--text);font-weight:800;text-decoration:none;padding:12px;background:var(--card-bg);border-radius:10px">📚 Belajar</a>
+    <a href="#contact" style="color:var(--text);font-weight:800;text-decoration:none;padding:12px;background:var(--card-bg);border-radius:10px">📞 Kontak</a>
+    <button id="closeMobile" style="margin-top:10px;padding:10px;border-radius:10px;background:linear-gradient(90deg,var(--accent1),var(--accent2));color:#061018;font-weight:800;border:none">Tutup</button>
+  </div>
+</div>
+
+<main class="container">
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="profile card" data-reveal>
+      <img src="https://i.postimg.cc/Pp1XvhwP/your-profile.jpg" alt="Sehputra" />
+      <div class="name">Sehputra</div>
+      <div class="role">Web Developer • Designer • Game Creator</div>
+
+      <p class="bio" style="margin-top:12px">
+        Halo, saya Sehputra. Saya membuat website interaktif, game kecil, dan konten kreatif yang berguna. Fokus pada HTML, CSS, JavaScript, dan desain UI yang bersih.
+      </p>
+
+      <div style="margin-top:14px;display:flex;justify-content:center;gap:10px;flex-wrap:wrap">
+        <a class="btn" href="https://syehputra2-ui.github.io/toko-sayur-segar/" target="_blank"><i class="fas fa-store"></i> Lihat Toko</a>
+        <a class="btn secondary" href="https://syehputra2-ui.github.io/spceman2/" target="_blank"><i class="fas fa-gamepad"></i> Main Game</a>
+      </div>
+
+      <div style="margin-top:12px;display:flex;justify-content:center;gap:8px;align-items:center;flex-wrap:wrap">
+        <div class="audio-control" id="audioToggle" style="user-select:none"><i id="audioIcon" class="fas fa-play"></i> Musik</div>
+        <div class="tag" style="padding:6px 10px;border-radius:999px;background:rgba(255,255,255,0.03);font-weight:700">Lokasi: Indonesia</div>
+      </div>
+    </div>
+
+    <div class="hero-actions" data-reveal>
+      <div class="kicker">Hi, selamat datang 👋</div>
+      <h1>Portfolio — Sehputra</h1>
+      <p class="lead">Aku buat situs, game, dan proyek interaktif. Lihat beberapa karya terbaikku di bawah — semua link membuka tab baru agar portofolio tetap terbuka.</p>
+
+      <div style="margin-top:16px" class="action-row">
+        <a class="btn" href="#projects"><i class="fas fa-folder-open"></i> Projects</a>
+        <a class="btn secondary" href="#about"><i class="fas fa-info-circle"></i> About</a>
+        <a class="btn secondary" href="#contact"><i class="fas fa-envelope"></i> Contact</a>
+      </div>
+
+      <div style="margin-top:20px" class="card">
+        <h3>Skill</h3>
+        <div class="list" style="margin-top:8px">
+          <div class="skill"><i class="fab fa-html5"></i> HTML</div>
+          <div class="skill"><i class="fab fa-css3-alt"></i> CSS</div>
+          <div class="skill"><i class="fab fa-js-square"></i> JavaScript</div>
+          <div class="skill"><i class="fab fa-git-alt"></i> Git</div>
+          <div class="skill"><i class="fas fa-paint-brush"></i> UI/UX</div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- PROJECTS & SKILLS GRID -->
+  <section id="projects" class="grid" data-reveal>
+    <div class="card">
+      <h3>Projek</h3>
+      <div class="projects-list" style="margin-top:10px">
+        <div class="proj-item">
+          <div>
+            <div class="title">Toko Sayur Segar</div>
+            <div class="meta">Website toko online — responsive</div>
+          </div>
+          <div><a class="contact-btn" href="https://syehputra2-ui.github.io/toko-sayur-segar/" target="_blank"><i class="fas fa-arrow-up-right-from-square"></i> Buka</a></div>
+        </div>
+
+        <div class="proj-item">
+          <div>
+            <div class="title">Game Spaceman</div>
+            <div class="meta">Game ringan — multiplayer</div>
+          </div>
+          <div><a class="contact-btn" href="https://syehputra2-ui.github.io/spceman2/" target="_blank"><i class="fas fa-arrow-up-right-from-square"></i> Main</a></div>
+        </div>
+
+        <div class="proj-item">
+          <div>
+            <div class="title">Belajar Hiragana & Katakana</div>
+            <div class="meta">Game edukasi bahasa Jepang</div>
+          </div>
+          <div><a class="contact-btn" href="https://syehputra2-ui.github.io/Belajar-Hiragana-KataKana-Seru/" target="_blank"><i class="fas fa-arrow-up-right-from-square"></i> Buka</a></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Lebih Lanjut</h3>
+      <p class="muted" style="margin-top:8px">Tools & pendekatan:</p>
+      <div style="margin-top:12px" class="list">
+        <div class="skill"><i class="fab fa-node-js"></i> Node.js (build tools)</div>
+        <div class="skill"><i class="fab fa-react"></i> React (opsional)</div>
+        <div class="skill"><i class="fas fa-server"></i> GitHub Pages</div>
+        <div class="skill"><i class="fas fa-mobile-alt"></i> Mobile-first</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" class="card" data-reveal>
+    <h3>Tentang Saya</h3>
+    <p class="muted" style="margin-top:10px;max-width:900px;margin-left:auto;margin-right:auto;">
+      Saya Sehputra — saya suka mengubah ide menjadi produk digital. Dari UI sederhana sampai mini-game, saya membuat pengalaman yang menyenangkan & mudah dipahami. Terbuka untuk kolaborasi atau proyek freelance.
+    </p>
+
+    <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;justify-content:center">
+      <div class="tag">HTML</div>
+      <div class="tag">CSS</div>
+      <div class="tag">JavaScript</div>
+      <div class="tag">Game Design</div>
+      <div class="tag">UI/UX</div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="card" data-reveal>
+    <h3>Kontak</h3>
+    <p class="muted" style="margin-top:8px">Hubungi saya melalui:</p>
+
+    <div class="contact-row">
+      <!-- WA: gunakan nomor internasional (62...) -->
+      <a class="contact-btn" href="https://wa.me/6283148731043" target="_blank"><i class="fab fa-whatsapp"></i> Chat WhatsApp</a>
+      <a class="contact-btn secondary" href="https://instagram.com/shhptraa" target="_blank"><i class="fab fa-instagram"></i> Instagram</a>
+      <a class="contact-btn secondary" href="mailto:example@mail.com"><i class="fas fa-envelope"></i> Email</a>
+    </div>
+
+    <p class="muted" style="margin-top:10px">Atau telepon: 083148731043</p>
+  </section>
+
+  <footer>
+    <div style="margin-bottom:8px">© 2025 Sehputra — Dibuat dengan ❤️</div>
+    <div class="muted">Hosted on GitHub Pages • Built with HTML/CSS/JS</div>
+  </footer>
+</main>
+
+<script>
+/* ---------- STARFIELD (adaptive for mobile) ---------- */
+const canvas = document.getElementById('starfield');
+const ctx = canvas.getContext('2d');
+let stars = [], w = innerWidth, h = innerHeight;
+
+function rand(min,max){ return Math.random()*(max-min)+min }
+function initStars(){
+  stars = [];
+  const isMobile = innerWidth < 720;
+  const count = isMobile ? 60 : 140;
+  for(let i=0;i<count;i++){
+    stars.push({
+      x: rand(0,w),
+      y: rand(0,h),
+      r: rand(0.3,1.8),
+      speed: rand(0.1,0.9),
+      layer: rand(0.4,1.4)
+    });
+  }
+}
+function resizeCanvas(){
+  w = canvas.width = innerWidth;
+  h = canvas.height = innerHeight;
+  initStars();
+}
+addEventListener('resize', resizeCanvas);
+resizeCanvas();
+
+let t=0;
+function drawStars(){
+  ctx.clearRect(0,0,w,h);
+  // slight dark overlay for depth
+  ctx.fillStyle = 'rgba(0,0,0,0.06)'; ctx.fillRect(0,0,w,h);
+  for(const s of stars){
+    s.y += s.speed * s.layer * 0.7;
+    s.x += Math.sin((t + s.x)*0.0009) * 0.3;
+    if(s.y > h) s.y = -2;
+    ctx.beginPath();
+    ctx.fillStyle = `rgba(255,255,255,${0.55 * s.layer})`;
+    ctx.arc(s.x, s.y, s.r * s.layer, 0, Math.PI*2);
+    ctx.fill();
+  }
+  t++;
+  requestAnimationFrame(drawStars);
+}
+drawStars();
+
+/* ---------- NAV MOBILE (hamburger) ---------- */
+const hamburger = document.getElementById('hamburger');
+const mobileMenu = document.getElementById('mobileMenu');
+const closeMobile = document.getElementById('closeMobile');
+hamburger && hamburger.addEventListener('click', ()=>{
+  const open = mobileMenu.style.display === 'block';
+  mobileMenu.style.display = open ? 'none' : 'block';
+  hamburger.setAttribute('aria-expanded', String(!open));
+});
+closeMobile && closeMobile.addEventListener('click', ()=> mobileMenu.style.display='none');
+
+/* ---------- REVEAL ON SCROLL ---------- */
+const reveals = document.querySelectorAll('[data-reveal]');
+const observer = new IntersectionObserver((entries)=>{ entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('show'); observer.unobserve(e.target); } }); },{threshold:0.18});
+reveals.forEach(r=>observer.observe(r));
+
+/* ---------- TYPING EFFECT for role ---------- */
+const roleEl = document.querySelector('.role');
+const phrases = ['Web Developer','Designer','Game Creator'];
+let pi = 0, ci = 0, forward = true;
+function typingTick(){
+  const phrase = phrases[pi];
+  if(forward){
+    roleEl.textContent = phrase.slice(0, ci+1);
+    ci++;
+    if(ci >= phrase.length){ forward=false; setTimeout(typingTick,900); return; }
+  } else {
+    roleEl.textContent = phrase.slice(0, ci-1);
+    ci--;
+    if(ci <= 0){ forward=true; pi=(pi+1)%phrases.length; setTimeout(typingTick,400); return; }
+  }
+  setTimeout(typingTick, 80);
+}
+setTimeout(typingTick, 1000);
+
+/* ---------- AMBIENT MUSIC (Web Audio API synth) ---------- */
+let audioCtx, oscA, oscB, lfo, lfoGain, gainNode, playing=false;
+const audioToggle = document.getElementById('audioToggle');
+const audioIcon = document.getElementById('audioIcon');
+
+function startMusic(){
+  if(playing) return;
+  audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  gainNode = audioCtx.createGain(); gainNode.gain.value = 0.0;
+  oscA = audioCtx.createOscillator(); oscA.type='sine'; oscA.frequency.value=220;
+  oscB = audioCtx.createOscillator(); oscB.type='sine'; oscB.frequency.value=110;
+  const filter = audioCtx.createBiquadFilter(); filter.type='lowpass'; filter.frequency.value=900;
+  lfo = audioCtx.createOscillator(); lfo.frequency.value = 0.05;
+  lfoGain = audioCtx.createGain(); lfoGain.gain.value = 30;
+
+  lfo.connect(lfoGain);
+  lfoGain.connect(oscA.frequency);
+  lfoGain.connect(oscB.frequency);
+
+  oscA.connect(filter); oscB.connect(filter);
+  filter.connect(gainNode); gainNode.connect(audioCtx.destination);
+
+  oscA.start(); oscB.start(); lfo.start();
+  gainNode.gain.linearRampToValueAtTime(0.06, audioCtx.currentTime + 3);
+  playing=true; audioIcon.className='fas fa-pause';
+}
+function stopMusic(){
+  if(!playing) return;
+  gainNode.gain.linearRampToValueAtTime(0.0, audioCtx.currentTime + 1.4);
+  setTimeout(()=>{ try{ oscA.stop(); oscB.stop(); audioCtx.close(); }catch(e){} playing=false; audioIcon.className='fas fa-play'; },1500);
+}
+audioToggle && audioToggle.addEventListener('click', ()=>{ if(!playing) startMusic(); else stopMusic(); });
+
+/* ensure links already open in new tab where set */
+</script>
+</body>
+</html>
